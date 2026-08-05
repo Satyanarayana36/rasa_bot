@@ -3,5 +3,5 @@
 # server as a SECOND Render service and uncomment below, pointing at its
 # internal Render URL.
 #
-# action_endpoint:
-#   url: "https://g-bot-ybv4.onrender.com//webhook"
+action_endpoint:
+  url: "https://g-bot-ybv4.onrender.com//webhook"
