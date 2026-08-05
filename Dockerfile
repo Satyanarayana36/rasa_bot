@@ -2,17 +2,18 @@ FROM rasa/rasa:3.6.20-full
 
 WORKDIR /app
 
-USER root
-
-# Copy project files
 COPY . /app
 
-# Disable telemetry prompt / tracking during build & runtime
-ENV RASA_TELEMETRY_ENABLED=false
+USER root
 
-# Train the model at build time so the image is ready to serve immediately
-RUN rasa train --fixed-model-name model
+RUN pip install -r requirements.txt
 
-# Render injects the port to listen on via the $PORT env var.
-# Shell form (not exec/JSON form) is required so $PORT gets expanded.
-CMD rasa run --enable-api --cors "*" --host 0.0.0.0 --port $PORT
+RUN mkdir -p /app/models && chown -R 1001:1001 /app/models
+
+USER 1001
+
+RUN rasa train
+
+EXPOSE 5005
+
+CMD ["run", "--enable-api", "--cors", "*", "--port", "5005"]
