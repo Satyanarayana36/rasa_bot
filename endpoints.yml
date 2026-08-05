@@ -1,0 +1,7 @@
+# This bot ships with no custom actions, so the action_endpoint is disabled.
+# If you add custom actions later (actions/actions.py), deploy the action
+# server as a SECOND Render service and uncomment below, pointing at its
+# internal Render URL.
+#
+# action_endpoint:
+#   url: "https://<your-action-server>.onrender.com/webhook"

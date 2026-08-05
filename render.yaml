@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: rasa-chatbot
+    env: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /
+    envVars:
+      - key: RASA_TELEMETRY_ENABLED
+        value: false
